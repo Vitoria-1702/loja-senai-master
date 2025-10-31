@@ -1,7 +1,13 @@
-import { IsNotEmpty, IsString } from "class-validator";
+import { IsEmail, IsNotEmpty } from "class-validator";
 
-export class UpsertProductDTO {
-    @IsString()
+export class UpsertDTO {
     @IsNotEmpty()
-    name: string;
+    nome: string;
+    
+    @IsEmail()
+    @IsNotEmpty()
+    email: string;
+
+    @IsNotEmpty()
+    idade: number;
 }
